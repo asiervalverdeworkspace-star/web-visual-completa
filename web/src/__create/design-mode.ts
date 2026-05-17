@@ -3,8 +3,8 @@
  * from DOM elements.
  */
 
-import type { GetStyleInfo } from '../../../../shared/design-mode';
-import { initDesignMode } from '../../../../shared/design-mode';
+// import type { GetStyleInfo } from '../../../../shared/design-mode';
+// import { initDesignMode } from '../../../../shared/design-mode';
 
 // Registers the <hex-color-picker> custom element used by the design toolbar's
 // background-color dropdown. Loaded conditionally because the package executes
@@ -62,19 +62,20 @@ function extractComputedStyles(el: HTMLElement): Record<string, string> {
   };
 }
 
-const getStyleInfo: GetStyleInfo = (resolved) => {
-  const el = resolved.element;
-  const className = el instanceof HTMLElement ? el.className : '';
-  const styles = el instanceof HTMLElement ? extractComputedStyles(el) : null;
-  return { className, styles };
-};
-
-const reselect = initDesignMode(getStyleInfo);
-
-// After Vite HMR replaces DOM nodes, re-find the selected element
-// so the design panel stays in sync.
-if (import.meta.hot) {
-  import.meta.hot.on('vite:afterUpdate', () => {
-    reselect();
-  });
-}
+// TODO: Re-enable design mode when shared/design-mode.ts is available
+// const getStyleInfo: GetStyleInfo = (resolved) => {
+//   const el = resolved.element;
+//   const className = el instanceof HTMLElement ? el.className : '';
+//   const styles = el instanceof HTMLElement ? extractComputedStyles(el) : null;
+//   return { className, styles };
+// };
+//
+// const reselect = initDesignMode(getStyleInfo);
+//
+// // After Vite HMR replaces DOM nodes, re-find the selected element
+// // so the design panel stays in sync.
+// if (import.meta.hot) {
+//   import.meta.hot.on('vite:afterUpdate', () => {
+//     reselect();
+//   });
+// }
