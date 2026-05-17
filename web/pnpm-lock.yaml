@@ -86,6 +86,9 @@ importers:
       downshift:
         specifier: ^9.0.9
         version: 9.3.2(react@18.3.1)
+      hono:
+        specifier: ^4.12.19
+        version: 4.12.19
       html-to-image:
         specifier: ^1.11.13
         version: 1.11.13
